@@ -76,6 +76,70 @@ export const jobs = [
 ];
 export const projects = [
   {
+    id: "finance-flow",
+    title: "Finance Flow",
+    category: "REST APIs",
+    summary:
+      "An expense tracker that lets users log purchases in bulk and project annual budgets.",
+    flow: ["Expense API", "Spring Boot", "MySQL"],
+    problem:
+      "If a client retries a request after a timeout, the same purchase can appear twice.",
+    approach:
+      "The expense service checks the signed-in user’s request ID before creating a record. When it finds a match, it returns the existing expense.",
+    proof:
+      "The planning service projects annual budgets. Unit tests cover rounding, compound growth and allocations that don’t add up to 100%.",
+    stack: ["Spring Boot", "Spring Security", "JPA", "MySQL"],
+    repoUrl: "https://github.com/ankitpal26/finance_flow",
+  },
+  {
+    id: "hotel-ratings",
+    title: "Hotel Rating Microservices",
+    category: "Microservices",
+    summary:
+      "A user profile API that brings hotel details and ratings together in one response.",
+    flow: ["User API", "Ratings", "Hotels"],
+    problem:
+      "Ratings contain hotel IDs, but a profile page needs the details of each hotel a user reviewed.",
+    approach:
+      "The user service retrieves ratings with RestTemplate, then calls the hotel service through an OpenFeign client for each rating.",
+    proof:
+      "The client receives a profile with hotel details attached to each rating. The project also includes an API gateway and a Eureka service registry.",
+    stack: ["Spring Boot", "OpenFeign", "Eureka", "MySQL"],
+    repoUrl: "https://github.com/ankitpal26/Microservices",
+  },
+  {
+    id: "redis-products",
+    title: "Redis Product Cache",
+    category: "Caching",
+    summary:
+      "A product API that caches individual items and the full catalog separately in Redis.",
+    flow: ["Product API", "Spring Cache", "Redis"],
+    problem:
+      "Updating a product can leave stale data in both the item view and the catalog.",
+    approach:
+      "Spring Cache stores reads by product ID. An update refreshes that entry and invalidates the cached list so the next catalog request rebuilds it.",
+    proof:
+      "Tests check that a second read uses the cache and that a product update refreshes the cached value.",
+    stack: ["Spring Boot", "Redis", "Spring Cache", "MySQL"],
+    repoUrl: "https://github.com/ankitpal26/redis_cache",
+  },
+  {
+    id: "blog-api",
+    title: "Blog Publishing API",
+    category: "REST APIs",
+    summary:
+      "A publishing backend with account registration, JWT sign-in, posts, categories and comments.",
+    flow: ["REST API", "Spring Security", "MySQL"],
+    problem:
+      "Readers need to browse an author’s work or a single category without loading every post.",
+    approach:
+      "Spring Data JPA paginates posts by author or category. The service maps the results to response objects before returning them to the client.",
+    proof:
+      "The API supports creating, editing and deleting posts. Its authentication controller issues JWTs after sign-in.",
+    stack: ["Spring Security", "JWT", "Spring Data JPA", "MySQL"],
+    repoUrl: "https://github.com/ankitpal26/blog_app_apis",
+  },
+  {
     id: "dex-workbench",
     title: "DEX Workbench",
     category: "Microservices",

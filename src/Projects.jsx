@@ -76,15 +76,18 @@ function Project({ project: item, remove }) {
           )}
         </details>
         {[
-          [item.repoUrl, "Repository"],
+          [item.repoUrl, "View on GitHub"],
           [item.demoUrl, "Live demo"],
         ].map(
           ([link, label]) =>
             /^https?:\/\//i.test(link) && (
               <a
                 key={label}
-                className="inline-flex items-center gap-2 mr-3"
+                className="inline-flex items-center gap-2 mr-3 mt-4 text-sm font-semibold text-[var(--blue)] hover:underline"
                 href={link}
+                aria-label={label + " — " + item.title}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 {link === profile.github ? "GitHub profile" : label}
                 <ArrowUpRight />

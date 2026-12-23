@@ -635,7 +635,7 @@ form p {
 .preview {
   height: 178px;
   justify-content: center;
-  gap: 6%;
+  gap: 4%;
   background-color: #447bff12;
 }
 .project:nth-child(even) .preview {
@@ -648,7 +648,7 @@ form p {
   width: 20%;
 }
 .preview span svg {
-  width: 60px;
+  width: min(60px, 100%);
   height: 60px;
   margin: 0 auto 10px;
   background: var(--panel);
